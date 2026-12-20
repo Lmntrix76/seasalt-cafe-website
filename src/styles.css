@@ -1,0 +1,172 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Sea Salt Café brand */
+  --color-navy: var(--navy);
+  --color-sand: var(--sand);
+  --color-teal: var(--teal);
+  --color-pearl: var(--pearl);
+  --color-coral: var(--coral);
+  --color-gold: var(--gold);
+
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Dancing Script", cursive;
+
+  --shadow-soft: 0 10px 40px -10px color-mix(in oklab, var(--navy) 30%, transparent);
+  --shadow-card: 0 20px 60px -20px color-mix(in oklab, var(--navy) 35%, transparent);
+
+  --gradient-ocean: linear-gradient(135deg, oklch(0.22 0.06 250) 0%, oklch(0.32 0.08 220) 60%, oklch(0.55 0.12 200) 100%);
+  --gradient-coral: linear-gradient(135deg, oklch(0.72 0.18 25) 0%, oklch(0.78 0.14 60) 100%);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --navy: oklch(0.20 0.05 250);          /* #0A1628 */
+  --sand: oklch(0.88 0.05 80);           /* #E8D5B0 */
+  --teal: oklch(0.75 0.12 190);          /* #4ECDC4 */
+  --pearl: oklch(0.97 0.01 80);          /* #F8F6F2 */
+  --coral: oklch(0.72 0.18 25);          /* #FF6B6B */
+  --gold: oklch(0.72 0.12 80);           /* #C9A84C */
+
+  --background: var(--pearl);
+  --foreground: var(--navy);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--navy);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--navy);
+  --primary: var(--navy);
+  --primary-foreground: var(--pearl);
+  --secondary: var(--sand);
+  --secondary-foreground: var(--navy);
+  --muted: oklch(0.95 0.01 80);
+  --muted-foreground: oklch(0.45 0.03 250);
+  --accent: var(--teal);
+  --accent-foreground: var(--navy);
+  --destructive: oklch(0.6 0.22 27);
+  --destructive-foreground: var(--pearl);
+  --border: oklch(0.88 0.02 80);
+  --input: oklch(0.88 0.02 80);
+  --ring: var(--teal);
+}
+
+.dark {
+  --background: oklch(0.16 0.04 250);
+  --foreground: var(--pearl);
+  --card: oklch(0.22 0.05 250);
+  --card-foreground: var(--pearl);
+  --popover: oklch(0.22 0.05 250);
+  --popover-foreground: var(--pearl);
+  --primary: var(--teal);
+  --primary-foreground: var(--navy);
+  --secondary: oklch(0.28 0.05 250);
+  --secondary-foreground: var(--pearl);
+  --muted: oklch(0.25 0.04 250);
+  --muted-foreground: oklch(0.75 0.03 80);
+  --accent: var(--teal);
+  --accent-foreground: var(--navy);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: var(--teal);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5 { font-family: var(--font-display); letter-spacing: -0.01em; }
+}
+
+@utility font-display { font-family: var(--font-display); }
+@utility font-script { font-family: var(--font-script); }
+@utility bg-navy { background-color: var(--navy); }
+@utility text-navy { color: var(--navy); }
+@utility bg-sand { background-color: var(--sand); }
+@utility text-sand { color: var(--sand); }
+@utility bg-teal { background-color: var(--teal); }
+@utility text-teal { color: var(--teal); }
+@utility bg-pearl { background-color: var(--pearl); }
+@utility text-pearl { color: var(--pearl); }
+@utility bg-coral { background-color: var(--coral); }
+@utility text-coral { color: var(--coral); }
+@utility text-gold { color: var(--gold); }
+@utility bg-gold { background-color: var(--gold); }
+
+@utility gradient-ocean { background: var(--gradient-ocean); }
+@utility gradient-coral { background: var(--gradient-coral); }
+
+@utility shadow-card { box-shadow: var(--shadow-card); }
+@utility shadow-soft { box-shadow: var(--shadow-soft); }
+
+@utility glass {
+  background: color-mix(in oklab, var(--pearl) 70%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid color-mix(in oklab, var(--pearl) 40%, transparent);
+}
+@utility glass-dark {
+  background: color-mix(in oklab, var(--navy) 55%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid color-mix(in oklab, var(--teal) 25%, transparent);
+}
+
+@keyframes float-up {
+  0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-10vh) translateX(40px); opacity: 0; }
+}
+@keyframes wave-move {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes shimmer {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+.particle { animation: float-up linear infinite; }
+.wave-marquee { animation: wave-move 12s linear infinite; }
+.pulse-dot { animation: shimmer 1.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
